@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Aastha Kahar — Computer Science & Engineering student portfolio. C++, HTML, CSS, JavaScript, Python, Full-stack projects." />
+  <meta name="keywords" content="Aastha Kahar, portfolio, CSE, BIST, C++, HTML, CSS, JavaScript, Python, React, Django" />
+  <title>Aastha Kahar — Portfolio</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- AOS for scroll animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Lottie Player -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+  <style>
+    :root{
+      --bg: #f7f8fa;
+      --card: rgba(255,255,255,0.6);
+      --glass-border: rgba(255,255,255,0.2);
+      --muted: #6b7280;
+      --accent: linear-gradient(135deg,#8ec5ff 0%,#e0c3fc 100%);
+      --glass-shadow: 0 6px 18px rgba(20,20,40,0.06);
+      --glass-shadow-2: 0 10px 30px rgba(15,15,30,0.08);
+      --glass-border-2: rgba(255,255,255,0.3);
+    }
+
+    /* Dark mode vars (toggle) */
+    .dark{
+      --bg: #0b0f1a;
+      --card: rgba(255,255,255,0.03);
+      --muted: #99a0b0;
+      --glass-border: rgba(255,255,255,0.06);
+      color: #e6eef9;
+      background: linear-gradient(180deg,#071028 0%, #071318 100%);
+    }
+
+    *{box-sizing: border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: var(--bg);
+      color: #0b1220;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      transition: background .35s ease, color .35s ease;
+      scroll-behavior: smooth;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:40;
+      backdrop-filter: blur(6px) saturate(120%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.35));
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .container{max-width:1100px;margin:0 auto;padding:28px 20px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:700;color:#fff;
+      background:var(--accent);box-shadow:var(--glass-shadow-2);
+    }
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{color:inherit;text-decoration:none;font-weight:500;opacity:.9}
+    nav a:hover{opacity:1}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:70px 0}
+    .hero-left{padding-right:12px}
+    h1{font-size: clamp(28px, 4.5vw, 44px); margin:0 0 12px}
+    .tag{font-size:18px;color:var(--muted);margin-bottom:20px}
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .btn{padding:10px 16px;border-radius:12px;border:none;cursor:pointer;font-weight:600;background:linear-gradient(90deg,#667eea,#764ba2);color:#fff;box-shadow:var(--glass-shadow-2);}
+    .btn.ghost{background:transparent;border:1px solid var(--glass-border);color:inherit}
+
+    /* hero card */
+    .hero-card{
+      background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
+      display:flex;flex-direction:column;gap:12px;align-items:center
+    }
+    .lottie-wrap{width:100%;display:grid;place-items:center}
+    .hero-meta{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+
+    /* Sections */
+    section{padding:60px 0}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .card{
+      background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
+      transition: transform .35s ease, box-shadow .35s ease;backdrop-filter:blur(6px);
+    }
+    .card:hover{transform: translateY(-6px);box-shadow: 0 18px 40px rgba(10,20,40,0.08)}
+
+    /* Skills */
+    .skills{display:flex;flex-wrap:wrap;gap:14px}
+    .skill{width:calc(50% - 7px);display:flex;flex-direction:column;gap:8px}
+    .skill .label{display:flex;justify-content:space-between;font-weight:600}
+    .bar{height:10px;border-radius:8px;background:rgba(12,20,40,0.06);overflow:hidden}
+    .bar > i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#89f7fe,#66a6ff);transition:width .8s cubic-bezier(.2,.9,.3,1)}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .project{display:flex;flex-direction:column;gap:10px}
+    .proj-tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag-pill{padding:6px 8px;border-radius:999px;font-size:12px;border:1px solid var(--glass-border)}
+
+    /* Contact */
+    form{display:grid;gap:12px}
+    input,textarea{padding:12px;border-radius:10px;border:none;background:rgba(255,255,255,0.6);outline:none}
+    textarea{min-height:120px;resize:vertical}
+
+    footer{padding:28px 0;text-align:center;color:var(--muted);font-size:14px}
+
+    /* Scroll-to-top */
+    .top-btn{position:fixed;right:18px;bottom:18px;border-radius:12px;border:none;padding:10px 12px;background:linear-gradient(90deg,#667eea,#764ba2);color:#fff;box-shadow:var(--glass-shadow-2);display:none}
+
+    /* Utilities */
+    .flex{display:flex;align-items:center}
+    .space{flex:1}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .skill{width:100%}
+    }
+
+    @media (max-width:520px){
+      nav ul{display:none}
+      .logo{width:40px;height:40px}
+      header .container{padding:12px}
+      .hero{padding:40px 0}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">AK</div>
+        <div>
+          <div style="font-weight:700">Aastha Kahar</div>
+          <div style="font-size:12px;color:var(--muted)">CSE Student • BIST</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex">
+        <button id="themeToggle" class="btn ghost" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-left" data-aos="fade-up">
+        <h1>Hi, I'm <span style="background:linear-gradient(90deg,#667eea,#764ba2);-webkit-background-clip:text;background-clip:text;color:transparent;">Aastha Kahar</span></h1>
+        <div class="tag">Innovating Technology with Creativity</div>
+        <p style="color:var(--muted);max-width:680px">CSE student at BIST passionate about building creative and practical tech solutions. Proficient in C++, HTML, CSS, JavaScript, Python, and currently exploring full-stack development.</p>
+        <div class="cta-row" style="margin-top:18px">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn ghost" href="#contact">Contact Me</a>
+          <a class="btn ghost" href="/resume.pdf" download>Download Resume</a>
+        </div>
+
+        <div style="margin-top:26px" class="card" data-aos="fade-up" data-aos-delay="120">
+          <div class="hero-meta"><strong>Vice President</strong> — English Club • <span style="color:var(--muted)">Participant in Idea Hackathon</span></div>
+        </div>
+      </div>
+
+      <aside class="hero-card" data-aos="zoom-in">
+        <div class="lottie-wrap">
+          <!-- Lottie animation: replace src with any Lottie JSON URL or use local file -->
+          <lottie-player src="https://assets2.lottiefiles.com/packages/lf20_jcikwtux.json"  background="transparent"  speed="1"  style="width:320px; height:320px;"  loop  autoplay></lottie-player>
+        </div>
+        <div style="text-align:center">
+          <div style="font-weight:700">Let's build something great.</div>
+          <div style="font-size:13px;color:var(--muted)">Open to internships & collaborations</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="grid-2" data-aos="fade-up">
+        <div class="card">
+          <h3>About Me</h3>
+          <p style="color:var(--muted)">I am a Computer Science and Engineering student at Bansal Institute of Science and Technology. I enjoy turning ideas into reality using code — from front-end interfaces with delightful UX to backend systems that power them. I love learning new technologies and applying them to build useful and creative solutions.</p>
+          <ul style="color:var(--muted);margin-top:8px">
+            <li>CSE student at BIST passionate about building creative and practical tech solutions.</li>
+            <li>Proficient in C++, HTML, CSS, JavaScript, Python; exploring full-stack development (React, Django, MySQL).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Quick Facts</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;color:var(--muted)">
+            <div><strong>Education:</strong> Bansal Institute of Science and Technology</div>
+            <div><strong>Role:</strong> Vice President of English Club</div>
+            <div><strong>Interests:</strong> Web dev, AI, Product Design</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h3 data-aos="fade-up">Skills</h3>
+      <div class="card" data-aos="fade-up" data-aos-delay="80">
+        <div class="skills">
+          <div class="skill">
+            <div class="label"><span>C++</span><span>85%</span></div>
+            <div class="bar"><i style="width:85%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="label"><span>HTML</span><span>92%</span></div>
+            <div class="bar"><i style="width:92%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="label"><span>CSS</span><span>90%</span></div>
+            <div class="bar"><i style="width:90%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="label"><span>JavaScript</span><span>78%</span></div>
+            <div class="bar"><i style="width:78%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="label"><span>Python</span><span>80%</span></div>
+            <div class="bar"><i style="width:80%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="label"><span>React</span><span>60%</span></div>
+            <div class="bar"><i style="width:60%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="label"><span>Django</span><span>70%</span></div>
+            <div class="bar"><i style="width:70%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="label"><span>MySQL</span><span>68%</span></div>
+            <div class="bar"><i style="width:68%"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h3 data-aos="fade-up">Projects</h3>
+      <div class="projects" data-aos="fade-up" data-aos-delay="80">
+        <div class="card project" data-aos="fade-up" data-aos-delay="120">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <h4 style="margin:0">Wedding Planning System</h4>
+              <div style="color:var(--muted);font-size:13px">Django &amp; MySQL — Full-stack</div>
+            </div>
+            <div class="proj-tags"><span class="tag-pill">Django</span><span class="tag-pill">MySQL</span></div>
+          </div>
+          <p style="color:var(--muted)">A wedding planning platform that connects international and local planners with vendors, supporting budget-based planning and vendor reviews. Includes admin dashboards and search filters.</p>
+        </div>
+
+        <div class="card project" data-aos="fade-up" data-aos-delay="140">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <h4 style="margin:0">Job Portal</h4>
+              <div style="color:var(--muted);font-size:13px">Glassmorphism UI — MERN / Frontend-focused</div>
+            </div>
+            <div class="proj-tags"><span class="tag-pill">React</span><span class="tag-pill">UI</span></div>
+          </div>
+          <p style="color:var(--muted)">An aesthetic job portal using glassmorphism design, 3D hover effects and smooth transitions, featuring job search, filters, and company pages.</p>
+        </div>
+
+        <div class="card project" data-aos="fade-up" data-aos-delay="160">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <h4 style="margin:0">AI Spam Detection System</h4>
+              <div style="color:var(--muted);font-size:13px">Full-stack — ML + Web</div>
+            </div>
+            <div class="proj-tags"><span class="tag-pill">Python</span><span class="tag-pill">ML</span></div>
+          </div>
+          <p style="color:var(--muted)">A full-stack implementation that analyzes messages/emails for spam characteristics using machine learning and provides a user-friendly interface for verification.</p>
+        </div>
+
+        <div class="card project" data-aos="fade-up" data-aos-delay="180">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <h4 style="margin:0">Personal Diary Web App</h4>
+              <div style="color:var(--muted);font-size:13px">HTML, CSS, JS — Local-Storage</div>
+            </div>
+            <div class="proj-tags"><span class="tag-pill">Vanilla JS</span><span class="tag-pill">UX</span></div>
+          </div>
+          <p style="color:var(--muted)">A responsive notes & diary web app with calendar integration, reminders, and an aesthetic, calming UI using only HTML, CSS, and JavaScript.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE / ACHIEVEMENTS -->
+    <section id="experience">
+      <h3 data-aos="fade-up">Experience & Achievements</h3>
+      <div class="grid-2" data-aos="fade-up" data-aos-delay="80">
+        <div class="card">
+          <h4>Leadership</h4>
+          <p style="color:var(--muted)"><strong>Vice President</strong> — English Club. Led events, workshops and coordinated with faculty to build communication-centric programs.</p>
+        </div>
+        <div class="card">
+          <h4>Activities</h4>
+          <p style="color:var(--muted)"><strong>Participant</strong> — Idea Hackathon. Built a wedding planning system project with a team; focus on vendor integration and budget flows.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h3 data-aos="fade-up">Contact</h3>
+      <div class="grid-2" data-aos="fade-up" data-aos-delay="80">
+        <div class="card">
+          <h4>Get in touch</h4>
+          <form id="contactForm" onsubmit="handleContact(event)">
+            <input id="name" type="text" placeholder="Your name" required />
+            <input id="email" type="email" placeholder="Your email" required />
+            <textarea id="message" placeholder="Your message" required></textarea>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn" type="submit">Send Message</button>
+              <span style="color:var(--muted);font-size:13px">Or connect via</span>
+              <div style="display:flex;gap:8px;margin-left:6px">
+                <a href="#" aria-label="LinkedIn" title="LinkedIn">🔗</a>
+                <a href="#" aria-label="GitHub" title="GitHub">🐱</a>
+                <a href="#" aria-label="Instagram" title="Instagram">📸</a>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h4>Contact Info</h4>
+          <p style="color:var(--muted)"><strong>Email:</strong> <a href="mailto:your-email@example.com">your-email@example.com</a></p>
+          <p style="color:var(--muted)"><strong>Location:</strong> Sahapur, Narsinghpur</p>
+          <div style="margin-top:8px;color:var(--muted)">Feel free to reach out about internships, collaborations or questions about my projects.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="padding:18px 0">© <span id="year"></span> Aastha Kahar • Built with ❤️ • Designed for performance and accessibility</div>
+    </footer>
+  </main>
+
+  <button id="topBtn" class="top-btn" aria-label="Scroll to top">↑</button>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Init
+    AOS.init({duration:800,once:true});
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    // load saved
+    if(localStorage.getItem('theme')==='dark') document.body.classList.add('dark');
+    function updateTheme(){
+      if(document.body.classList.contains('dark')){ themeToggle.textContent='☀️'; localStorage.setItem('theme','dark') }
+      else { themeToggle.textContent='🌙'; localStorage.setItem('theme','light') }
+    }
+    updateTheme();
+    themeToggle.addEventListener('click', ()=>{ document.body.classList.toggle('dark'); updateTheme(); });
+
+    // Scroll to top button
+    const topBtn = document.getElementById('topBtn');
+    window.addEventListener('scroll', ()=>{
+      if(window.scrollY>500) topBtn.style.display='block'; else topBtn.style.display='none';
+    });
+    topBtn.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Contact form (client-side only). Replace with real endpoint.
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name||!email||!message) return alert('Please fill all fields.');
+      // Example: show a success state
+      alert('Thanks, ' + name + '! Your message is ready to be sent (add a backend endpoint to actually send it).');
+      e.target.reset();
+    }
+
+    // Simple progressive reveal for skill bars (in case AOS didn't trigger widths well)
+    function revealSkillBars(){
+      document.querySelectorAll('.bar > i').forEach(i=>{ const w = i.style.width; i.style.width = '0%'; setTimeout(()=>{ i.style.width = w }, 120); });
+    }
+    window.addEventListener('load', revealSkillBars);
+
+    // Accessibility: keyboard skip
+    document.addEventListener('keydown', (e)=>{
+      if(e.key==='Escape') window.scrollTo({top:0,behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>
+f
